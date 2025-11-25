@@ -9,6 +9,14 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <!-- Loader -->
+    <div id="loader">
+        <div class="loader-content">
+            <div class="spinner"></div>
+            <p>Loading Portfolio...</p>
+        </div>
+    </div>
+
     <!-- Navigation -->
     <nav id="navbar">
         <div class="container nav-container">
@@ -21,8 +29,24 @@
                 <a href="#testimonials">Testimonials</a>
                 <a href="#contact">Contact</a>
             </div>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
         </div>
     </nav>
+
+    <!-- Mobile Navigation -->
+    <div class="mobile-nav" id="mobileNav">
+        <div class="mobile-nav-links">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#projects">Projects</a>
+            <a href="#resume">Resume</a>
+            <a href="#testimonials">Testimonials</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </div>
+    <div class="overlay" id="overlay"></div>
 
     <!-- Hero Section -->
     <section id="home" class="hero">
@@ -235,6 +259,13 @@
                     <div class="testimonial-text">
                         "Alex delivered an outstanding e-commerce platform that exceeded our expectations. His attention to detail and technical expertise made the entire process smooth and efficient."
                     </div>
+                    <div class="stars">
+                        <span class="star"><i class="fas fa-star"></i></span>
+                        <span class="star"><i class="fas fa-star"></i></span>
+                        <span class="star"><i class="fas fa-star"></i></span>
+                        <span class="star"><i class="fas fa-star"></i></span>
+                        <span class="star"><i class="fas fa-star"></i></span>
+                    </div>
                     <div class="testimonial-author">
                         <img src="https://images.unsplash.com/photo-1494790108755-2616b612b786?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=774&q=80" alt="Sarah Johnson" class="author-img">
                         <div class="author-info">
@@ -247,6 +278,13 @@
                     <div class="testimonial-text">
                         "Working with Alex was a game-changer for our startup. His UI/UX designs significantly improved our user engagement and conversion rates. Highly recommended!"
                     </div>
+                    <div class="stars">
+                        <span class="star"><i class="fas fa-star"></i></span>
+                        <span class="star"><i class="fas fa-star"></i></span>
+                        <span class="star"><i class="fas fa-star"></i></span>
+                        <span class="star"><i class="fas fa-star"></i></span>
+                        <span class="star"><i class="fas fa-star"></i></span>
+                    </div>
                     <div class="testimonial-author">
                         <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1770&q=80" alt="Michael Chen" class="author-img">
                         <div class="author-info">
@@ -258,6 +296,13 @@
                 <div class="testimonial-card fade-in">
                     <div class="testimonial-text">
                         "Alex's ability to understand our complex requirements and translate them into a functional, beautiful application was impressive. He's a true professional."
+                    </div>
+                    <div class="stars">
+                        <span class="star"><i class="fas fa-star"></i></span>
+                        <span class="star"><i class="fas fa-star"></i></span>
+                        <span class="star"><i class="fas fa-star"></i></span>
+                        <span class="star"><i class="fas fa-star"></i></span>
+                        <span class="star"><i class="fas fa-star-half-alt"></i></span>
                     </div>
                     <div class="testimonial-author">
                         <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=761&q=80" alt="Emily Rodriguez" class="author-img">
@@ -370,6 +415,11 @@
             <p class="copyright">© 2023 Alex Morgan. All Rights Reserved.</p>
         </div>
     </footer>
-<script src="./script.js"></script>
+
+    <!-- WhatsApp Button -->
+    <a href="https://wa.me/1234567890" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+    <script src="./script.js"></script>
 </body>
 </html>

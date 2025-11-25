@@ -1,5 +1,4 @@
-   
-        * {
+         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
@@ -15,6 +14,76 @@
             color: #f8fafc;
             line-height: 1.6;
             overflow-x: hidden;
+        }
+
+        /* Loader Styles */
+        #loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #0f172a;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease, visibility 0.5s ease;
+        }
+
+        #loader.fade-out {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .loader-content {
+            text-align: center;
+        }
+
+        .spinner {
+            width: 70px;
+            height: 70px;
+            border: 5px solid rgba(59, 130, 246, 0.3);
+            border-radius: 50%;
+            border-top-color: #3b82f6;
+            animation: spin 1s ease-in-out infinite;
+            margin: 0 auto 20px;
+        }
+
+        .loader-content p {
+            font-size: 1.2rem;
+            color: #cbd5e1;
+        }
+
+        /* WhatsApp Button */
+        .whatsapp-float {
+            position: fixed;
+            width: 60px;
+            height: 60px;
+            bottom: 25px;
+            right: 25px;
+            background-color: #25d366;
+            color: #FFF;
+            border-radius: 50px;
+            text-align: center;
+            font-size: 30px;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            animation: pulse 2s infinite;
+        }
+
+        .whatsapp-float:hover {
+            background-color: #128C7E;
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.6);
+        }
+
+        .whatsapp-float i {
+            margin-top: 2px;
         }
 
         .container {
@@ -90,6 +159,73 @@
 
         .nav-links a:hover::after {
             width: 100%;
+        }
+
+        /* Mobile Navigation */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: #f8fafc;
+            font-size: 1.5rem;
+            cursor: pointer;
+            z-index: 1001;
+        }
+
+        .mobile-nav {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 80%;
+            max-width: 300px;
+            height: 100vh;
+            background-color: #1e293b;
+            z-index: 1000;
+            padding: 80px 30px 30px;
+            transition: right 0.3s ease;
+            box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .mobile-nav.active {
+            right: 0;
+        }
+
+        .mobile-nav-links {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .mobile-nav-links a {
+            color: #f8fafc;
+            text-decoration: none;
+            font-size: 1.2rem;
+            padding: 10px 0;
+            border-bottom: 1px solid #334155;
+            transition: all 0.3s ease;
+        }
+
+        .mobile-nav-links a:hover {
+            color: #3b82f6;
+            padding-left: 10px;
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 999;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .overlay.active {
+            opacity: 1;
+            visibility: visible;
         }
 
         /* Hero Section */
@@ -209,15 +345,24 @@
         }
 
         .profile-img {
-            width: 300px;
-            height: 300px;
+            width: 100%;
+            max-width: 300px;
+            height: auto;
+            aspect-ratio: 1/1;
             border-radius: 50%;
             object-fit: cover;
             border: 5px solid #3b82f6;
             animation: float 5s ease-in-out infinite;
+            transition: all 0.5s ease;
         }
 
-        /* Projects Section */
+        .profile-img:hover {
+            transform: scale(1.05);
+            border-color: #60a5fa;
+            box-shadow: 0 0 25px rgba(59, 130, 246, 0.5);
+        }
+
+        /* Projects Section - FLEX LAYOUT */
         .projects {
             background-color: #0f172a;
         }
@@ -243,6 +388,7 @@
 
         .filter-btn.active, .filter-btn:hover {
             background-color: #3b82f6;
+            transform: translateY(-3px);
         }
 
         .projects-container {
@@ -259,8 +405,9 @@
             transition: all 0.3s ease;
             opacity: 1;
             transform: scale(1);
-            width: 350px;
-            flex-shrink: 0;
+            position: relative;
+            flex: 1 1 350px;
+            max-width: 400px;
         }
 
         .project-card.hidden {
@@ -272,19 +419,48 @@
             box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
         }
 
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.1) 0%, rgba(59, 130, 246, 0) 100%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            z-index: 1;
+        }
+
+        .project-card:hover::before {
+            opacity: 1;
+        }
+
         .project-img {
             width: 100%;
             height: 200px;
             object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .project-card:hover .project-img {
+            transform: scale(1.05);
         }
 
         .project-info {
             padding: 20px;
+            position: relative;
+            z-index: 2;
         }
 
         .project-info h3 {
             font-size: 1.5rem;
             margin-bottom: 10px;
+            transition: color 0.3s ease;
+        }
+
+        .project-card:hover .project-info h3 {
+            color: #3b82f6;
         }
 
         .project-info p {
@@ -303,6 +479,11 @@
             padding: 5px 10px;
             border-radius: 15px;
             font-size: 0.8rem;
+            transition: all 0.3s ease;
+        }
+
+        .project-card:hover .project-tag {
+            background-color: #3b82f6;
         }
 
         /* Resume Section */
@@ -342,6 +523,11 @@
             margin-bottom: 25px;
             position: relative;
             padding-left: 30px;
+            transition: all 0.3s ease;
+        }
+
+        .timeline-item:hover {
+            transform: translateX(5px);
         }
 
         .timeline-item::before {
@@ -353,6 +539,12 @@
             height: 12px;
             border-radius: 50%;
             background-color: #3b82f6;
+            transition: all 0.3s ease;
+        }
+
+        .timeline-item:hover::before {
+            background-color: #60a5fa;
+            transform: scale(1.2);
         }
 
         .timeline-item::after {
@@ -388,6 +580,92 @@
         .resume-download {
             text-align: center;
             margin-top: 40px;
+        }
+
+        /* Testimonials Section */
+        .testimonials {
+            background-color: #1e293b;
+        }
+
+        .testimonials-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+        }
+
+        .testimonial-card {
+            background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            flex: 1 1 300px;
+            max-width: 400px;
+        }
+
+        .testimonial-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, #3b82f6, #8b5cf6, #3b82f6);
+            background-size: 200% 100%;
+            animation: shimmer 3s infinite linear;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 20px;
+            color: #cbd5e1;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .author-img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+            transition: all 0.3s ease;
+        }
+
+        .testimonial-card:hover .author-img {
+            transform: scale(1.1);
+        }
+
+        .author-info h4 {
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+        }
+
+        .author-info p {
+            color: #94a3b8;
+            font-size: 0.9rem;
+        }
+
+        .stars {
+            display: flex;
+            gap: 5px;
+            margin-top: 10px;
+        }
+
+        .star {
+            color: #fbbf24;
+            font-size: 0.9rem;
         }
 
         /* Contact Section */
@@ -432,6 +710,11 @@
             justify-content: center;
             font-size: 1.5rem;
             flex-shrink: 0;
+            transition: all 0.3s ease;
+        }
+
+        .contact-item:hover .contact-icon {
+            transform: rotate(15deg) scale(1.1);
         }
 
         .contact-text h3 {
@@ -593,65 +876,6 @@
             font-size: 0.9rem;
         }
 
-        /* Testimonials Section */
-        .testimonials {
-            background-color: #1e293b;
-        }
-
-        .testimonials-container {
-            display: flex;
-            gap: 30px;
-            overflow-x: auto;
-            padding: 20px 0;
-            scrollbar-width: none;
-        }
-
-        .testimonials-container::-webkit-scrollbar {
-            display: none;
-        }
-
-        .testimonial-card {
-            background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
-            border-radius: 15px;
-            padding: 30px;
-            min-width: 300px;
-            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
-            transition: all 0.3s ease;
-        }
-
-        .testimonial-card:hover {
-            transform: translateY(-10px);
-        }
-
-        .testimonial-text {
-            font-style: italic;
-            margin-bottom: 20px;
-            color: #cbd5e1;
-        }
-
-        .testimonial-author {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-        }
-
-        .author-img {
-            width: 50px;
-            height: 50px;
-            border-radius: 50%;
-            object-fit: cover;
-        }
-
-        .author-info h4 {
-            font-size: 1.1rem;
-            margin-bottom: 5px;
-        }
-
-        .author-info p {
-            color: #94a3b8;
-            font-size: 0.9rem;
-        }
-
         /* Footer */
         footer {
             background-color: #0f172a;
@@ -680,7 +904,7 @@
 
         .social-link:hover {
             background-color: #3b82f6;
-            transform: translateY(-5px);
+            transform: translateY(-5px) rotate(10deg);
         }
 
         .copyright {
@@ -711,6 +935,24 @@
             }
             100% {
                 background-position: 200% 0;
+            }
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+            }
+            50% {
+                box-shadow: 0 4px 20px rgba(37, 211, 102, 0.8);
+            }
+            100% {
+                box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
             }
         }
 
@@ -749,6 +991,12 @@
         }
 
         /* Responsive Design */
+        @media (max-width: 1200px) {
+            .container {
+                max-width: 1000px;
+            }
+        }
+
         @media (max-width: 992px) {
             .about-content, .contact-content, .resume-content {
                 grid-template-columns: 1fr;
@@ -766,6 +1014,10 @@
                 flex-direction: column;
                 gap: 15px;
             }
+            
+            .project-card {
+                flex: 1 1 300px;
+            }
         }
 
         @media (max-width: 768px) {
@@ -773,18 +1025,8 @@
                 display: none;
             }
             
-            .projects-container {
-                flex-direction: column;
-                align-items: center;
-            }
-            
-            .project-card {
-                width: 100%;
-                max-width: 400px;
-            }
-            
-            .project-filters {
-                flex-wrap: wrap;
+            .mobile-menu-btn {
+                display: block;
             }
             
             .hero-content h1 {
@@ -797,5 +1039,87 @@
             
             .contact-form-container {
                 padding: 25px;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .project-card {
+                flex: 1 1 100%;
+                max-width: 100%;
+            }
+            
+            .testimonial-card {
+                flex: 1 1 100%;
+                max-width: 100%;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+            
+            .hero-content p {
+                font-size: 1rem;
+            }
+            
+            .hero-content .btn {
+                display: block;
+                margin: 10px auto;
+                width: 80%;
+                max-width: 250px;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+            
+            .contact-form-container {
+                padding: 20px;
+            }
+            
+            .contact-item {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .social-links {
+                flex-wrap: wrap;
+            }
+            
+            .project-filters {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .filter-btn {
+                width: 80%;
+                max-width: 200px;
+            }
+            
+            .whatsapp-float {
+                width: 50px;
+                height: 50px;
+                font-size: 24px;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .container {
+                padding: 0 15px;
+            }
+            
+            .hero-content h1 {
+                font-size: 1.8rem;
+            }
+            
+            .section-title {
+                font-size: 1.6rem;
+            }
+            
+            .contact-form-container {
+                padding: 15px;
             }
         }
